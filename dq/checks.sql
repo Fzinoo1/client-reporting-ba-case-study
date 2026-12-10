@@ -32,6 +32,7 @@ FROM holdings
 WHERE CAST(quantity AS REAL) < 0;
 
 -- check: DQ-05 | warning | FR-09 | Portal client has no email address for the "report ready" notice
-SELECT client_id, client_name
+-- Returns the client ID only. Operations can look the client up; the exceptions list does not need the name (data minimisation, NFR-02).
+SELECT client_id
 FROM clients
 WHERE report_channel = 'portal' AND (email IS NULL OR email = '');

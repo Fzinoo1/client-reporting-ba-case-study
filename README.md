@@ -22,6 +22,8 @@ The change: add automated data checks before reports are composed, block the bat
 | [docs/06-data-flow.md](docs/06-data-flow.md) | Where the data comes from and where each check sits |
 | [docs/07-uat-plan.md](docs/07-uat-plan.md) | UAT scenarios, entry and exit criteria, defect triage |
 | [docs/08-traceability-matrix.md](docs/08-traceability-matrix.md) | Requirement to story to test, in one table |
+| [docs/09-impact-and-dependencies.md](docs/09-impact-and-dependencies.md) | Impact by group, dependencies, data protection, operational readiness |
+| [docs/10-ai-assisted-analysis.md](docs/10-ai-assisted-analysis.md) | How AI was used, how its output was checked, and a review of the code against the requirements |
 | [artefacts/jira-import.csv](artefacts/jira-import.csv) | The stories as a CSV that imports into Jira |
 | [dq/](dq/) | Five SQL checks, a runner, sample data and tests |
 
@@ -52,7 +54,7 @@ pip install pytest
 pytest -q dq/tests
 ```
 
-Six tests. Five prove each check finds its planted defect and nothing else. The sixth fixes the data and proves the batch then passes. GitHub Actions runs them on every push.
+Eight tests. Five prove each check finds its planted defect and nothing else. One fixes the data and proves the batch then passes. Two test the edge of the price rule: a price exactly 3 days old passes, 4 days old fails. GitHub Actions runs them on every push.
 
 ## Method
 
@@ -62,8 +64,9 @@ Six tests. Five prove each check finds its planted defect and nothing else. The 
 4. Turn them into user stories with acceptance criteria a tester could run.
 5. Write the checks in SQL so the acceptance criteria are executable.
 6. Build the traceability matrix last and list the gaps it shows.
+7. Read the code back against the requirements, as if it were a system someone else built, and raise what it would miss.
 
-Built with Claude as an AI assistant for drafting the documents and the code. The tests are the proof that the checks do what the requirements say.
+Built with Claude as an AI assistant for drafting the documents and the code. [Doc 10](docs/10-ai-assisted-analysis.md) sets out what AI was used for, how its output was checked, and five findings from reviewing the code against the requirements.
 
 ## What I would do next on a real project
 

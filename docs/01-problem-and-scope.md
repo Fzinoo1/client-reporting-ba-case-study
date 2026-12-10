@@ -45,6 +45,8 @@ Quarterly client reports are checked by hand on spreadsheets. Last quarter, repo
 | Q2 | Can an investment manager override a blocking check, and if so who signs it off? | Compliance |
 | Q3 | Should a missing email for a portal client block the report or only warn? I have assumed warn. | Client services |
 | Q4 | How long must check results and approvals be kept? | Compliance |
+| Q5 | What values can the RI preference hold? A lowercase "y" currently skips the RI check (doc 10, finding 3). | Client records owner |
+| Q6 | How is an "active" client defined, and where is it recorded? The client data has no status field (doc 10, finding 5). | Operations |
 
 ## How we would know it worked
 
