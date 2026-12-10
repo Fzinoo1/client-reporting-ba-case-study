@@ -1,0 +1,23 @@
+name: Data-quality checks
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pytest
+      - name: Unit tests (each check finds its seeded defect)
+        run: pytest -q dq/tests
+      - name: Release gate on sample data (expected to block)
+        run: |
+          set +e
+          python dq/run_checks.py --period-end 2026-09-30
+          code=$?
+          if [ "$code" -ne 1 ]; then echo "Expected the gate to block on the seeded defects"; exit 1; fi

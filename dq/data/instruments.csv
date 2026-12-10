@@ -1,0 +1,7 @@
+instrument_id,instrument_name,asset_class,ri_rating
+I01,UK Gilt 2030,Fixed income,A
+I02,Global Equity Fund,Equity,B
+I03,UK Equity Income Fund,Equity,
+I04,Sterling Corporate Bond Fund,Fixed income,B
+I05,Property Fund,Property,C
+I06,Cash GBP,Cash,A

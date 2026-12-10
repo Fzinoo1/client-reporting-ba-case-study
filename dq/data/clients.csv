@@ -1,0 +1,6 @@
+client_id,client_name,report_channel,email,ri_preference
+C001,A. Patel,portal,a.patel@example.com,Y
+C002,J. Okafor,post,,N
+C003,M. Clarke,portal,,Y
+C004,S. Nguyen,portal,s.nguyen@example.com,N
+C005,The Elm Trust,post,,Y
